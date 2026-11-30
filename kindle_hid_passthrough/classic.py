@@ -61,6 +61,15 @@ def _install_interrupt_fast_path(host):
             _, handle_flags, acl_length, l2cap_length, cid = unpack(packet)
             handle = handle_flags & 0x0FFF
             channel = routes.get((handle, cid))
+            if any(route_handle == handle for route_handle, _ in routes):
+                log.warning(
+                    f"[Classic] ACL RX handle=0x{handle:03X} "
+                    f"cid=0x{cid:04X} "
+                    f"pb={(handle_flags >> 12) & 3} "
+                    f"acl={acl_length} l2cap={l2cap_length} "
+                    f"actual={len(packet) - 5} "
+                    f"route={'yes' if channel is not None else 'no'}"
+                )
             if channel is not None and (handle_flags >> 12) & 0x3 in _ACL_PB_FIRST \
                     and l2cap_length + 4 == acl_length == len(packet) - 5:
                 connection = connections.get(handle)
