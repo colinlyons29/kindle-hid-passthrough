@@ -65,6 +65,10 @@ def _install_interrupt_fast_path(host):
                     and l2cap_length + 4 == acl_length == len(packet) - 5:
                 connection = connections.get(handle)
                 if connection is not None and connection.assembler.current_data is None:
+                    log.warning(
+                        f"[Classic] RAW interrupt ({len(packet[9:])} bytes): "
+                        f"{packet[9:].hex()}"
+                    )
                     channel.sink(packet[9:])
                     return
         slow(packet)
