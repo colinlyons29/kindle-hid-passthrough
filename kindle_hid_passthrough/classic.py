@@ -146,6 +146,12 @@ class ClassicHIDChannels:
 
     def attach(self, channel):
         """Adopt an incoming channel opened by the peer."""
+        log.warning(
+            f"[Classic] Incoming L2CAP: handle=0x{self.connection.handle:03X} "
+            f"psm=0x{channel.psm:04X} "
+            f"local_cid=0x{channel.source_cid:04X} "
+            f"remote_cid={getattr(channel, 'destination_cid', None)}"
+        )
         if channel.psm == HID_CONTROL_PSM:
             channel.sink = self._on_ctrl_pdu
             self.ctrl_channel = channel
