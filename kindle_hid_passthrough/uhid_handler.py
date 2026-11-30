@@ -358,10 +358,10 @@ class UHIDDevice:
         # Pack UHID_INPUT2 event
         # Format: type(L) size(H) data(4096s)
         event = struct.pack(
-            '< L 4096s H',
+            '< L H 4096s',
             UHID_INPUT2,
-            data.ljust(UHID_DATA_MAX, b'\x00'),
             len(data),
+            data.ljust(UHID_DATA_MAX, b'\x00'),
         )
 
         try:
