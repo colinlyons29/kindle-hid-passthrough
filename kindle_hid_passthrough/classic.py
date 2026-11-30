@@ -150,6 +150,11 @@ class ClassicHIDChannels:
     def _route_interrupt(self, channel):
         routes = _install_interrupt_fast_path(self.connection.device.host)
         routes[(self.connection.handle, channel.source_cid)] = channel
+        log.warning(
+            f"[Classic] Registered interrupt route: "
+            f"handle=0x{self.connection.handle:03X} "
+            f"cid=0x{channel.source_cid:04X}"
+        )
 
     def _unroute_interrupt(self, channel):
         routes = getattr(self.connection.device.host, 'hid_fast_routes', None)
