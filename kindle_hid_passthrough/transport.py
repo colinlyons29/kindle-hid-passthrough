@@ -214,7 +214,9 @@ async def create_bumble_device(transport_spec=None, configure=None):
     # to resync rather than trust a corrupt header (issue #120). Keyed off the
     # chip, not the spec: an undetected Kindle falls back to a file: spec for
     # the same UART.
+    log.warning(f"UART parser check: chip={type(chip()).__name__}, uart_hci={chip().uart_hci}")
     if chip().uart_hci:
+        log.warning("Installing resync parser")
         install_resync_parser(transport)
         _apply_hci_termios(transport, chip().kindle.device_path)
 
