@@ -57,6 +57,14 @@ def _install_interrupt_fast_path(host):
     unpack = _ACL_L2CAP_HEADER.unpack_from
 
     def on_packet(packet):
+        if packet[0] == 0x02 and routes and len(packet) >= 5:
+            handle_flags = int.from_bytes(packet[1:3], "little")
+            handle = handle_flags & 0x0FFF
+            if any(route_handle == handle for route_handle, _ in routes):
+                log.warning(
+                    f"[Classic] ACL RAW handle=0x{handle:03X} "
+                    f"bytes={packet.hex()}"
+                )
         if packet[0] == 0x02 and routes and len(packet) >= 9:
             _, handle_flags, acl_length, l2cap_length, cid = unpack(packet)
             handle = handle_flags & 0x0FFF
