@@ -60,6 +60,7 @@ class ResyncingPacketParser:
 
     def feed_data(self, data):
         now = time.monotonic()
+        log.warning(f"HCI RX chunk: {len(data)} bytes: {data.hex()}")
 
         # A packet left half-read this long means the rest was lost on the wire;
         # keeping it only corrupts whatever arrives next.
