@@ -137,6 +137,7 @@ class BatchedReads:
                 return False
             if not data:
                 return False
+            log.warning(f"STPBT RX: {len(data)} bytes: {data.hex()}")
             self._protocol.data_received(data)
 
 
